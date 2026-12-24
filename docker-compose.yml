@@ -1,0 +1,21 @@
+services:
+  csc:
+    build:
+      context: ./csc
+      args:
+        CSC_VERSION: 0.0.0.0
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun
+    ports:
+      - "127.0.0.1:1080:1080"
+    restart: unless-stopped
+
+  proxy:
+    image: serjs/go-socks5-proxy:v0.0.4
+    restart: unless-stopped
+    network_mode: "service:csc"
+    depends_on:
+      - csc
+    env_file: .env
