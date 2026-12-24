@@ -20,3 +20,4 @@ There is little reason to use this use this over something like [ethack/docker-v
 ## Credits
 
 - [serjs/socks5-server](https://github.com/serjs/socks5-server)
+- [Cisco post on using CSC in Docker](https://www.cisco.com/c/en/us/support/docs/security/secure-client-5/223124-configure-secure-client-vpn-for-use-in.html)
